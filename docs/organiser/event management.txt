@@ -1,0 +1,68 @@
+Test : Create Event
+POST /organiser/eventmanagement
+
+Body:
+
+{
+  "title": "Node.js Workshop",
+  "description": "Backend Development",
+  "event_date": "2026-07-15",
+  "event_time": "09:00:00",
+  "venue": "Lab 1",
+  "capacity": 100
+}
+
+Response:
+
+{
+  "message": "Event created successfully",
+  "event_id": 31
+}
+
+Test : update event
+PUT /organiser/eventmanagement/10
+
+Body:
+
+{
+  "title": "Advanced Node.js Workshop",
+  "description": "Learn advanced backend development concepts",
+  "event_date": "2026-08-01",
+  "event_time": "14:00:00",
+  "venue": "Lab 5",
+  "capacity": 150
+}
+
+Response
+{
+  "message": "Event updated successfully"
+}
+
+Test : Delete Event
+DELETE /organiser/eventmanagement/31
+
+Response:
+
+{
+  "message": "Event deleted successfully"
+}
+
+
+Test : View Created Events
+GET /organiser/eventmanagement/viewevents
+
+Response:
+
+[
+  {
+    "id": 1,
+    "title": "Web Development Workshop"
+  },
+  {
+    "id": 2,
+    "title": "Node.js Bootcamp"
+  }
+]
+
+Test : myevents
+GET /organiser/eventmanagement/myevents

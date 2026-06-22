@@ -1,0 +1,48 @@
+Test 1:
+Req:   GET http://localhost:3000/participant/viewevent/events
+
+Defaults to:
+
+page = 1
+limit = 10
+
+Response:
+
+{
+  "page": 1,
+  "limit": 10,
+  "totalRecords": 30,
+  "totalPages": 3,
+  "data": [
+    {
+      "id": 1,
+      "title": "Web Development Workshop",
+      "event_date": "2026-07-01",
+      "venue": "Hall A"
+    }
+  ]
+}
+
+
+Test 2
+Req: GET http://localhost:3000/participant/viewevent/events?page=2&limit=10
+
+Returns records:
+
+11 - 20
+
+
+Test 3
+Req:  GET http://localhost:3000/participant/viewevent/events/1
+
+Response:
+
+{
+  "id": 1,
+  "title": "Web Development Workshop",
+  "description": "Learn HTML, CSS and JavaScript fundamentals.",
+  "event_date": "2026-07-01",
+  "event_time": "10:00:00",
+  "venue": "Hall A",
+  "capacity": 100
+}

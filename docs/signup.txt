@@ -1,0 +1,15 @@
+POST http://localhost:3500/signup
+
+Body:
+
+{
+  "full_name": "Steve Rogers",
+  "email": "steve@gmail.com",
+  "password": "123456"
+}
+
+Response
+{
+  "message": "Signup successful",
+  "user_id": 5
+}

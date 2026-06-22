@@ -1,0 +1,8 @@
+search:
+GET /events/search?keyword=node
+GET /events/search?keyword=workshop
+
+filter:
+GET /events/filter?category=CSE
+GET /events/filter?category=ECE
+GET /events/filter?category=MECH

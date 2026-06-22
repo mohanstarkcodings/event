@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Login Success</title>
+</head>
+<body>
+
+  <h2>Google Login Successful</h2>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const token = params.get("token");
+
+    if (token) {
+      localStorage.setItem("token", token);
+
+      alert("JWT stored successfully!");
+
+      console.log("JWT:", token);
+
+      // Later:
+      // window.location.href = "/dashboard.html";
+    }
+  </script>
+
+</body>
+</html>

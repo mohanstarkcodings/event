@@ -1,0 +1,35 @@
+app.get("/signup", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "signup.html"));
+});
+
+app.get("/login", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "login.html"));
+});
+
+app.get("/home", checkLogin, (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "home.html"));
+});
+
+app.get(/^\/create(?:\.html)?$/, checkLogin, (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "create.html"));
+});
+
+app.get(/^\/read(?:\.html)?$/, checkLogin, (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "read.html"));
+});
+
+app.get(/^\/update(?:\.html)?$/, checkLogin, (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "update.html"));
+});
+
+app.get(/^\/delete(?:\.html)?$/, checkLogin, (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "delete.html"));
+});
+
+app.get("/logout", checkLogin, (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "logout.html"));
+});
+
+app.get(/^.*$/, (req, res) => {
+  res.status(404).sendFile(path.join(__dirname, "public", "404.html"));
+});

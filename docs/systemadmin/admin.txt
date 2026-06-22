@@ -1,0 +1,43 @@
+Test : Create Organizer
+POST /systemadmin/organisers
+{
+  "full_name": "Peter Parker",
+  "email": "peter@gmail.com",
+  "password": "123456"
+}
+
+Test : View Organizers
+GET /systemadmin/organisers
+
+Response:
+
+[
+  {
+    "id": 2,
+    "full_name": "John Organizer",
+    "email": "organizer@gmail.com"
+  },
+  {
+    "id": 4,
+    "full_name": "Peter Parker",
+    "email": "peter@gmail.com"
+  }
+]
+
+
+Test : Update Organizer
+PUT /systemadmin/organisers/4
+{
+  "full_name": "Peter Parker Updated",
+  "email": "peterupdated@gmail.com",
+  "password": "newpassword"
+}
+
+Test : Delete Organizer
+DELETE /systemadmin/organisers/4
+
+Response:
+
+{
+  "message": "Organizer deleted successfully"
+}

@@ -1,0 +1,52 @@
+Test 1: 
+Register Event
+Req:  POST /participant/registration
+
+Body:
+
+{
+  "participant_id": 1,
+  "event_id": 5
+}
+
+Response:
+
+{
+  "message": "Registration successful",
+  "registration_id": 31
+}
+
+
+Test 2:
+View My Registrations
+Req:  GET /participant/registration/my
+
+Response:
+
+[
+  {
+    "registration_id": 1,
+    "event_id": 1,
+    "title": "Web Development Workshop",
+    "status": "registered"
+  }
+]
+
+
+Test 3
+Cancel Registration
+Req:  DELETE /participant/registration/1
+
+Response:
+
+{
+  "message": "Registration cancelled"
+}
+
+verify:
+ {
+        "registration_id": 1,
+        "event_id": 30,
+        "title": "Full Stack Development Conference",
+        "status": "cancelled"
+  }

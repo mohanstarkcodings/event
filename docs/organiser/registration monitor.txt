@@ -1,0 +1,25 @@
+Test : View Participants
+GET /organiser/registrationmonitor/1/participants
+
+Response:
+
+[
+  {
+    "participant_id": 1,
+    "full_name": "Tony Participant",
+    "email": "participant@gmail.com"
+  }
+]
+
+Test : View Registration Count
+GET /organiser/registrationmonitor/1/count
+
+Response:
+
+{
+  "event_id": 1,
+  "total_registrations": 1
+}
+
+Test : 
+GET /organiser/registrationmonitor/5/participants
